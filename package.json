@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "check:format": "prettier --check package.json nuxt.config.ts content.config.ts tsconfig.json .prettierrc assets/css/main.css assets/css/fonts.css tailwind.config.ts"
+    "test:e2e": "playwright test",
+    "check:format": "prettier --check package.json nuxt.config.ts content.config.ts tsconfig.json .prettierrc assets/css/main.css assets/css/fonts.css tailwind.config.ts app.vue \"components/**/*.vue\" \"pages/**/*.vue\" \"plugins/**/*.ts\" \"build/**/*.ts\" playwright.config.ts \"tests/**/*.ts\" vercel.json"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.2",
@@ -26,9 +27,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource-variable/noto-sans-tc": "^5.3.1",
+    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.6",
+    "@types/subset-font": "^2.3.0",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "subset-font": "^2.9.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vue-tsc": "^3.3.14"
   },

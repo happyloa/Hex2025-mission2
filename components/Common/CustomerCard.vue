@@ -24,7 +24,15 @@ defineProps({
 <template>
   <!-- 成功案例卡片：呈現客戶頭像、重點清單與導流按鈕 -->
   <article>
-    <img :src="`/avatar/${image}.webp`" alt="客戶圖片" class="mb-4" loading="lazy" />
+    <img
+      :src="`/avatar/${image}.webp`"
+      alt="客戶圖片"
+      width="80"
+      height="80"
+      class="mb-4"
+      loading="lazy"
+      decoding="async"
+    />
     <h3 class="mb-2 text-fs-4-bold">{{ title }}</h3>
     <ul
       class="mb-4 list-inside list-image-[url('/avatar/check.webp')] text-fs-6 text-content"

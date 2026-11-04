@@ -16,6 +16,10 @@ const { data: post } = await useAsyncData(
   },
 );
 
+if (!post.value) {
+  throw createError({ statusCode: 404, statusMessage: "Article not found" });
+}
+
 useSeoMeta({
   title: `${post.value.title} | 體驗營最終任務 - 個人品牌網站`,
   ogTitle: post.value.title,
@@ -61,16 +65,16 @@ const prevDisabled = computed(() => !prevItem.value);
 const nextDisabled = computed(() => !nextItem.value);
 
 // 停用時 fallback 到本頁，避免死連結
-const prevTo = computed(() =>
-  prevItem.value?.slug ?? prevItem.value?.path ?? route.path,
+const prevTo = computed(
+  () => prevItem.value?.slug ?? prevItem.value?.path ?? route.path,
 );
-const nextTo = computed(() =>
-  nextItem.value?.slug ?? nextItem.value?.path ?? route.path,
+const nextTo = computed(
+  () => nextItem.value?.slug ?? nextItem.value?.path ?? route.path,
 );
 </script>
 
 <template>
-  <CommonHeroBlog hidePreview />
+  <CommonHeroBlog :post="post" hidePreview />
   <section
     v-if="post"
     class="mx-auto max-w-[1920px] border border-secondary bg-bgc px-3 py-16 md:py-20"
@@ -83,7 +87,7 @@ const nextTo = computed(() =>
     />
     <nav
       data-aos="fade-up"
-      class="mx-auto flex max-w-[636px] flex-wrap items-center justify-between gap-6 whitespace-nowrap text-fs-6 text-content"
+      class="mx-auto flex max-w-[636px] flex-wrap items-center justify-between gap-6 text-fs-6 whitespace-nowrap text-content"
     >
       <NuxtLink
         :to="prevTo"
@@ -91,7 +95,14 @@ const nextTo = computed(() =>
         class="flex items-center gap-1 rounded-full border border-black px-4 py-2 transition-all hover:-translate-x-1"
         :class="prevDisabled ? 'pointer-events-none opacity-25' : ''"
       >
-        <img src="/icon/prev.webp" alt="箭頭 icon" loading="lazy" />
+        <img
+          src="/icon/prev.webp"
+          alt="箭頭 icon"
+          loading="lazy"
+          width="24"
+          height="24"
+          decoding="async"
+        />
         上一篇
       </NuxtLink>
       <NuxtLink
@@ -101,7 +112,14 @@ const nextTo = computed(() =>
         :class="nextDisabled ? 'pointer-events-none opacity-25' : ''"
       >
         下一篇
-        <img src="/icon/next.webp" alt="箭頭 icon" loading="lazy" />
+        <img
+          src="/icon/next.webp"
+          alt="箭頭 icon"
+          loading="lazy"
+          width="24"
+          height="24"
+          decoding="async"
+        />
       </NuxtLink>
     </nav>
   </section>

@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-04",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "measurement": "Local production node-server, Lighthouse mobile simulated throttling",
+    "notes": [
+      "Cold-load lab measurements; not production or field data.",
+      "Both reports reuse locally installed Noto Sans TC. Generated webfonts are independently decoded through FontFace.load in E2E tests. Results do not represent a first visit on a device without this font."
+    ]
+  },
+  "pages": [
+    {
+      "path": "/",
+      "baseline": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T05:45:39.955Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 43,
+          "accessibility": 100,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 5332.7815,
+          "largest-contentful-paint": 6652.337800000001,
+          "total-blocking-time": 58.5,
+          "cumulative-layout-shift": 0.48275576833639705
+        },
+        "network": {
+          "requestCount": 50,
+          "transferBytes": 1271273,
+          "documentTransferBytes": 499004,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      },
+      "final": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T06:20:47.030Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 1654.0632,
+          "largest-contentful-paint": 2413.2054,
+          "total-blocking-time": 6.5,
+          "cumulative-layout-shift": 0
+        },
+        "network": {
+          "requestCount": 46,
+          "transferBytes": 498867,
+          "documentTransferBytes": 7934,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      }
+    },
+    {
+      "path": "/blog",
+      "baseline": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T05:45:52.311Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 40,
+          "accessibility": 100,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 5333.7209,
+          "largest-contentful-paint": 6085.378125000002,
+          "total-blocking-time": 57.5,
+          "cumulative-layout-shift": 0.8895617934563558
+        },
+        "network": {
+          "requestCount": 36,
+          "transferBytes": 1142799,
+          "documentTransferBytes": 490431,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      },
+      "final": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T06:20:54.741Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 1654.1057999999998,
+          "largest-contentful-paint": 2186.6416999999997,
+          "total-blocking-time": 5.5,
+          "cumulative-layout-shift": 0
+        },
+        "network": {
+          "requestCount": 34,
+          "transferBytes": 397839,
+          "documentTransferBytes": 6402,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      }
+    },
+    {
+      "path": "/blog/seo",
+      "baseline": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T05:46:01.995Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 38,
+          "accessibility": 98,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 5787.9655,
+          "largest-contentful-paint": 6315.13395,
+          "total-blocking-time": 163,
+          "cumulative-layout-shift": 0.6786794094929158
+        },
+        "network": {
+          "requestCount": 41,
+          "transferBytes": 1122079,
+          "documentTransferBytes": 474052,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      },
+      "final": {
+        "lighthouseVersion": "13.6.0",
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/144.0.0.0 Safari/537.36",
+        "fetchTime": "2026-11-04T06:21:02.155Z",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "scores": {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 1953.90755,
+          "largest-contentful-paint": 2186.8915999999995,
+          "total-blocking-time": 17.5,
+          "cumulative-layout-shift": 0
+        },
+        "network": {
+          "requestCount": 44,
+          "transferBytes": 359680,
+          "documentTransferBytes": 4434,
+          "fontRequests": 0,
+          "fontTransferBytes": 0
+        }
+      }
+    }
+  ]
+}

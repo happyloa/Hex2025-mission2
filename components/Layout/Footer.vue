@@ -10,6 +10,9 @@
         alt="GitHub repo 連結"
         class="size-12"
         loading="lazy"
+        width="512"
+        height="512"
+        decoding="async"
       />
     </a>
   </footer>

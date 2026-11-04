@@ -24,35 +24,40 @@ defineProps({
 <template>
   <!-- 首屏橫幅：呈現個人品牌標題與代表圖 -->
   <section class="mx-auto flex max-w-[1920px] flex-col lg:flex-row">
-    <figure>
+    <figure class="w-full lg:w-1/2 lg:shrink-0">
       <picture>
         <source
           media="(max-width: 640px)"
-          srcset="/mobile/home/hero-image.webp"
+          srcset="
+            /mobile/home/hero-image.webp  375w,
+            /desktop/home/hero-image.webp 960w
+          "
+          sizes="100vw"
+          width="375"
+          height="375"
         />
         <img
           src="/desktop/home/hero-image.webp"
           alt="人物形象照"
-          class="w-full"
-          loading="lazy"
+          width="960"
+          height="834"
+          class="h-auto w-full object-cover max-[640px]:aspect-square"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
       </picture>
     </figure>
     <div
-      class="flex-1 content-center bg-[url('/mobile/home/hero-deco.webp')] bg-cover text-blue md:bg-[url('/desktop/home/hero-deco.webp')] lg:px-20 lg:py-0"
-      :class="noIntro ? 'p-6' : 'px-6 pb-[200px] pt-6'"
+      class="min-w-0 flex-1 content-center bg-[url('/mobile/home/hero-deco.webp')] bg-cover text-blue md:bg-[url('/desktop/home/hero-deco.webp')] lg:px-12 lg:py-0 xl:px-20"
+      :class="noIntro ? 'p-6' : 'px-6 pt-6 pb-[200px]'"
     >
       <h1
-        data-aos="fade-up"
-        class="mb-3 whitespace-nowrap text-head-1-sm xl:text-head-1"
+        class="mb-3 text-head-1-sm whitespace-nowrap xl:text-[clamp(3.25rem,6.25vw,7.5rem)]"
       >
         {{ title }}
       </h1>
-      <p
-        data-aos="fade-up"
-        data-aos-delay="100"
-        class="break-keep text-fs-3-bold lg:whitespace-nowrap"
-      >
+      <p class="text-fs-3-bold break-keep lg:whitespace-nowrap">
         {{ subtitle }}
       </p>
     </div>

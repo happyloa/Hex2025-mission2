@@ -14,14 +14,14 @@ useSeoMeta({
 <template>
   <CommonHero title="Alyse Wang" subtitle="前端工程師 & 職涯諮詢師" />
   <section
-    class="relative mx-auto max-w-[1920px] border-b border-secondary bg-bgc px-3 pb-16 pt-[312px] md:pb-20 md:pt-[282px]"
+    class="relative mx-auto max-w-[1920px] border-b border-secondary bg-bgc px-3 pt-[312px] pb-16 md:pt-[282px] md:pb-20"
   >
     <AtomIntro />
     <div class="mx-auto max-w-[1296px]">
       <h2 data-aos="fade-up" class="mb-8 text-head-2-sm md:text-head-2">
         專業服務與方案
       </h2>
-      <main class="mb-8 flex flex-col gap-8 lg:gap-16 lg:px-[110px]">
+      <div class="mb-8 flex flex-col gap-8 lg:gap-16 lg:px-[110px]">
         <CommonServiceCard
           data-aos="flip-right"
           image="service1"
@@ -48,14 +48,20 @@ useSeoMeta({
           title="企業內訓"
           description="想讓團隊快速掌握前端最新技術或優化現有專案流程？我可協助打造專業、實用的企業內訓課程，一次解決團隊痛點。"
         />
-      </main>
+      </div>
       <div
         data-aos="fade-right"
         class="flex flex-col items-end justify-end gap-2 lg:flex-row lg:items-center"
       >
         <p class="text-center text-fs-3-bold">聯繫我，取得更多資訊！</p>
         <a href="#" target="_blank" class="transition-all hover:translate-x-1"
-          ><img src="/icon/contact-me.webp" alt="聯繫我" loading="lazy"
+          ><img
+            src="/icon/contact-me.webp"
+            alt="聯繫我"
+            loading="lazy"
+            width="40"
+            height="40"
+            decoding="async"
         /></a>
       </div>
     </div>
@@ -77,25 +83,38 @@ useSeoMeta({
             <source
               media="(max-width: 768px)"
               srcset="/mobile/home/consultation.webp"
+              width="303"
+              height="578"
             />
             <img
               src="/desktop/home/consultation.webp"
               alt="職涯諮詢成功案例圖片"
               class="w-full"
               loading="lazy"
+              width="697"
+              height="578"
+              decoding="async"
             />
           </picture>
         </figure>
       </div>
       <div
-        class="right-0 top-1/2 -mt-40 flex max-w-[745px] flex-col gap-3 bg-bgc md:absolute md:mt-0 md:h-[568px] md:-translate-y-1/2"
+        class="top-1/2 right-0 -mt-40 flex max-w-[745px] flex-col gap-3 bg-bgc md:absolute md:mt-0 md:h-[568px] md:-translate-y-1/2"
       >
         <!-- 介紹卡片1 -->
         <article
           data-aos="flip-right"
-          class="right-[219px] top-0 bg-white px-6 py-10 md:absolute md:w-[526px] md:px-10 md:py-20"
+          class="top-0 right-[219px] bg-white px-6 py-10 md:absolute md:w-[526px] md:px-10 md:py-20"
         >
-          <img src="/icon/dash.png" alt="裝飾線條" class="mb-6" loading="lazy" />
+          <img
+            src="/icon/dash.png"
+            alt="裝飾線條"
+            class="mb-6"
+            loading="lazy"
+            width="40"
+            height="40"
+            decoding="async"
+          />
           <p class="text-fs-6-bold">
             在職涯發展的關鍵轉折點上，適時的協助與正確的方向至關重要。藉由職涯諮詢，我可以幫助你加速釐清目標、建立更全面的技術與軟實力，並有效<span
               class="text-blue"
@@ -107,9 +126,17 @@ useSeoMeta({
         <article
           data-aos="flip-right"
           data-aos-delay="100"
-          class="bottom-0 right-0 bg-[#F5F5F5] px-6 py-10 md:absolute md:w-[526px] md:px-10 md:py-20"
+          class="right-0 bottom-0 bg-[#F5F5F5] px-6 py-10 md:absolute md:w-[526px] md:px-10 md:py-20"
         >
-          <img src="/icon/dash.png" alt="裝飾線條" class="mb-6" loading="lazy" />
+          <img
+            src="/icon/dash.png"
+            alt="裝飾線條"
+            class="mb-6"
+            loading="lazy"
+            width="40"
+            height="40"
+            decoding="async"
+          />
           <p class="mb-6 text-fs-6-bold">
             期待在下一個新機會中，我能與你一起攜手邁向更高峰！
           </p>
@@ -161,12 +188,17 @@ useSeoMeta({
         <source
           media="(max-width: 768px)"
           srcset="/mobile/home/newsletter-image.webp"
+          width="375"
+          height="375"
         />
         <img
           src="/desktop/home/newsletter-image.webp"
           alt="訂閱電子報人物形象照"
           class="size-full object-cover"
           loading="lazy"
+          width="960"
+          height="834"
+          decoding="async"
         />
       </picture>
     </figure>
@@ -176,7 +208,7 @@ useSeoMeta({
       <div class="flex-1 bg-white px-6 py-10 lg:p-20">
         <h2
           data-aos="fade-up"
-          class="mb-4 whitespace-nowrap text-head-2-sm xl:text-head-2"
+          class="mb-4 text-head-2-sm whitespace-nowrap xl:text-head-2"
         >
           訂閱電子報
         </h2>
@@ -249,7 +281,15 @@ useSeoMeta({
             >
             <span class="lg:text-fs-3">合作洽談</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
       <li data-aos="fade-right" data-aos-delay="100">
@@ -259,10 +299,25 @@ useSeoMeta({
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img src="/icon/youtube.webp" alt="youtube icon" loading="lazy" />
+            <img
+              src="/icon/youtube.webp"
+              alt="youtube icon"
+              loading="lazy"
+              width="44"
+              height="44"
+              decoding="async"
+            />
             <span class="lg:text-fs-3">Youtube 職涯諮詢室</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
       <li data-aos="fade-right" data-aos-delay="200">
@@ -272,10 +327,25 @@ useSeoMeta({
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img src="/icon/podcast.webp" alt="podcast icon" loading="lazy" />
+            <img
+              src="/icon/podcast.webp"
+              alt="podcast icon"
+              loading="lazy"
+              width="44"
+              height="44"
+              decoding="async"
+            />
             <span class="lg:text-fs-3">podcast 職涯諮詢室</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
       <li data-aos="fade-right" data-aos-delay="300">
@@ -285,10 +355,25 @@ useSeoMeta({
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img src="/icon/facebook.webp" alt="facebook icon" loading="lazy" />
+            <img
+              src="/icon/facebook.webp"
+              alt="facebook icon"
+              loading="lazy"
+              width="44"
+              height="44"
+              decoding="async"
+            />
             <span class="lg:text-fs-3">Facebook 前端社群</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
       <li data-aos="fade-right" data-aos-delay="400">
@@ -298,10 +383,25 @@ useSeoMeta({
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img src="/icon/linkedin.webp" alt="linkedin icon" loading="lazy" />
+            <img
+              src="/icon/linkedin.webp"
+              alt="linkedin icon"
+              loading="lazy"
+              width="44"
+              height="44"
+              decoding="async"
+            />
             <span class="lg:text-fs-3">linkedin 職涯交流</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
       <li data-aos="fade-right" data-aos-delay="500">
@@ -311,10 +411,25 @@ useSeoMeta({
           class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img src="/icon/instagram.webp" alt="instagram icon" loading="lazy" />
+            <img
+              src="/icon/instagram.webp"
+              alt="instagram icon"
+              loading="lazy"
+              width="44"
+              height="44"
+              decoding="async"
+            />
             <span class="lg:text-fs-3">Instagram 日常分享</span>
           </div>
-          <img src="/icon/arrow-right.webp" alt="聯繫我" class="h-6 w-6" loading="lazy" />
+          <img
+            src="/icon/arrow-right.webp"
+            alt="聯繫我"
+            class="h-6 w-6"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
       </li>
     </ul>

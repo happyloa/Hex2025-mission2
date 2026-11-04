@@ -1,10 +1,42 @@
 import tailwindcss from "@tailwindcss/vite";
 import process from "node:process";
+import { localFontFaces } from "./build/font-glyphs";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: process.env.NODE_ENV === "development" },
+  // Keep shared font declarations in a cacheable stylesheet.
+  features: { inlineStyles: false },
+  routeRules: {
+    "/": { prerender: true },
+    "/blog": { prerender: true },
+    "/blog/**": { prerender: true },
+    "/desktop/**": {
+      headers: {
+        "cache-control": "public,max-age=86400,stale-while-revalidate=604800",
+      },
+    },
+    "/mobile/**": {
+      headers: {
+        "cache-control": "public,max-age=86400,stale-while-revalidate=604800",
+      },
+    },
+    "/icon/**": {
+      headers: {
+        "cache-control": "public,max-age=86400,stale-while-revalidate=604800",
+      },
+    },
+    "/avatar/**": {
+      headers: {
+        "cache-control": "public,max-age=86400,stale-while-revalidate=604800",
+      },
+    },
+  },
+  nitro: {
+    compressPublicAssets: true,
+    prerender: { crawlLinks: true, routes: ["/", "/blog"] },
+  },
 
   // 網站 meta 設定
   app: {
@@ -13,16 +45,6 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "zh-Hant",
       },
-      script: [],
-      link:
-        process.env.NUXT_GOOGLE_FONTS_DOWNLOAD === "false"
-          ? [
-              {
-                rel: "stylesheet",
-                href: "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap",
-              },
-            ]
-          : [],
     },
   },
   modules: [
@@ -38,18 +60,7 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    families: [
-      {
-        name: "Noto Sans TC",
-        provider:
-          process.env.NUXT_GOOGLE_FONTS_DOWNLOAD === "false"
-            ? "none"
-            : "google",
-        weights: [400, 500, 700, 900],
-        styles: ["normal"],
-        display: "swap",
-      },
-    ],
+    families: await localFontFaces(new URL(".", import.meta.url)),
   },
 
   css: ["~/assets/css/main.css", "~/assets/css/fonts.css"],

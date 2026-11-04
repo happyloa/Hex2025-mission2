@@ -46,25 +46,29 @@ const displayPosts = filteredPosts;
 
 <template>
   <CommonHero noIntro title="BLOG" subtitle="前端工程師 & 職涯諮詢師" />
-  <CommonHeroBlog />
+  <CommonHeroBlog v-if="posts?.[0]" :post="posts[0]" />
   <LayoutContainer>
     <div data-aos="fade-up" class="relative mb-10">
       <img
         src="/icon/search.webp"
         alt="搜尋"
-        class="absolute left-4 top-1/2 -translate-y-1/2"
+        class="absolute top-1/2 left-4 -translate-y-1/2"
         loading="lazy"
+        width="24"
+        height="24"
+        decoding="async"
       />
       <input
         v-model="searchTerm"
         type="text"
         name="search"
         id="search"
+        aria-label="搜尋文章"
         placeholder="搜尋你感興趣的文章"
-        class="rounded-full border border-content py-4 pl-[50px] pr-12 text-fs-6 text-content placeholder:text-content"
+        class="rounded-full border border-content py-4 pr-12 pl-[50px] text-fs-6 text-content placeholder:text-content"
       />
     </div>
-    <main class="mb-10">
+    <div class="mb-10" data-testid="blog-results">
       <ul
         v-if="displayPosts.length > 0"
         class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-20"
@@ -82,12 +86,17 @@ const displayPosts = filteredPosts;
                   <source
                     media="(max-width: 1024px)"
                     :srcset="post.mobileCover"
+                    width="351"
+                    height="200"
                   />
                   <img
                     :src="post.desktopCover"
                     :alt="post.title + '文章圖片'"
-                    class="block w-full transform transition-transform duration-300 ease-in-out group-hover:rotate-2 group-hover:scale-110"
+                    width="416"
+                    height="200"
+                    class="block h-auto w-full transform transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:rotate-2"
                     loading="lazy"
+                    decoding="async"
                   />
                 </picture>
               </figure>
@@ -113,12 +122,11 @@ const displayPosts = filteredPosts;
               <p class="line-clamp | mb-4 text-fs-6 text-content">
                 {{ post.description }}
               </p>
-              <button
-                type="button"
-                class="rounded-full border border-black px-4 py-2 text-fs-6 text-content transition group-hover:bg-content group-hover:text-white"
+              <span
+                class="inline-block rounded-full border border-black px-4 py-2 text-fs-6 text-content transition group-hover:bg-content group-hover:text-white"
               >
                 閱讀內文
-              </button>
+              </span>
             </article>
           </NuxtLink>
         </li>
@@ -126,11 +134,19 @@ const displayPosts = filteredPosts;
       <p v-else class="py-10 text-center text-fs-2 text-content">
         沒有找到符合「{{ searchTerm }}」的文章，請試試其他關鍵字。
       </p>
-    </main>
+    </div>
     <nav class="mx-auto max-w-[328px] rounded-full bg-white px-5 py-4">
       <ul class="flex justify-between text-center text-fs-6 text-content">
         <li>
-          <img src="/icon/prev.webp" alt="上一頁" class="cursor-pointer" loading="lazy" />
+          <img
+            src="/icon/prev.webp"
+            alt="上一頁"
+            class="cursor-pointer"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </li>
         <li class="w-10 cursor-pointer">1</li>
         <li class="w-10 cursor-pointer">2</li>
@@ -139,7 +155,15 @@ const displayPosts = filteredPosts;
         <li class="w-10 cursor-pointer">5</li>
         <li class="w-10 cursor-pointer">...</li>
         <li>
-          <img src="/icon/next.webp" alt="下一頁" class="cursor-pointer" loading="lazy" />
+          <img
+            src="/icon/next.webp"
+            alt="下一頁"
+            class="cursor-pointer"
+            loading="lazy"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </li>
       </ul>
     </nav>

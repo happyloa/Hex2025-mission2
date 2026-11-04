@@ -39,7 +39,7 @@ $ cd Hex2025-mission2
 $ npm install
 ```
 
-> 如果公司防火牆阻擋 Google Fonts 下載，可改用 `NUXT_GOOGLE_FONTS_DOWNLOAD=false npm install` 與同樣的環境變數執行建置。此設定會改由瀏覽器載入 Google Fonts；瀏覽器也無法連線時，會使用系統備援字型。
+字型來自鎖定版本的 `@fontsource-variable/noto-sans-tc`，建置時會依全部文章與 Vue 原始碼在本機製作子集。字型檔由網站自行提供，不需連線 Google Fonts，也不需設定 `NUXT_GOOGLE_FONTS_DOWNLOAD`。新增文章或文字後請重新建置，讓新字元納入子集；未收錄的使用者輸入字元會使用系統字型。
 
 **執行專案（Start the server）**
 
@@ -62,6 +62,7 @@ npm ci
 npm run check:format
 npm run typecheck
 npm run build
+npm run test:e2e
 npm outdated
 npm audit
 ```
@@ -74,7 +75,9 @@ npm 11.21.0 以上支援 `package.json` 的 `allowScripts`，目前只允許已�
 
 `overrides` 將 glob 與 minimatch 提升至修補版，並統一使用 Zod 4.6.7 以上版本。Content schema 從 `zod` 匯入，使用 Nuxt Content 的 Zod 4 支援，避免繼續載入有漏洞的 Zod 3。
 
-Windows 正式建置仍有 Rolldown 插件耗時、Nitro 模組解析與 Node DEP0155 棄用警告。本次乾淨安裝沒有 npm WARN，型別檢查、正式建置與桌機／手機頁面驗證皆已通過。
+瀏覽器回歸測試使用已安裝的 Google Chrome。CI 或未安裝 Chrome 的環境可先執行 `npx playwright install --with-deps chrome`；測試會自動啟動 `.output/server/index.mjs`，因此須先完成正式建置。
+
+首頁、部落格列表與全部文章皆在建置時預渲染。HTML、CSS 與 JavaScript 會產生 Brotli／gzip 檔案；帶雜湊的 Nuxt 資源保留一年 immutable 快取，固定路徑圖片採一天快取與背景重新驗證，避免更新後長期顯示舊圖。量測結果與限制見 [效能驗證紀錄](docs/performance.md)。
 
 ## 頁面路徑（Router Link）
 
