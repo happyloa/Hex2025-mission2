@@ -12,34 +12,38 @@
     "check:format": "prettier --check package.json nuxt.config.ts content.config.ts tsconfig.json .prettierrc assets/css/main.css assets/css/fonts.css tailwind.config.ts"
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.1",
-    "@nuxt/fonts": "^0.14.0",
-    "@tailwindcss/vite": "^4.3.3",
+    "@nuxt/content": "^3.16.2",
+    "@nuxt/fonts": "^1.2.0",
+    "@tailwindcss/vite": "^4.3.4",
     "better-sqlite3": "^13.0.3",
-    "nuxt": "^4.5.2",
+    "nuxt": "^4.6.4",
     "nuxt-aos": "^1.2.6",
     "nuxt-clarity-analytics": "^0.0.9",
     "nuxt-gtag": "^5.0.0",
-    "tailwindcss": "^4.3.3",
-    "vue": "^3.5.43",
-    "vue-router": "^5.3.1"
+    "tailwindcss": "^4.3.4",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
-    "prettier": "^3.9.9",
+    "@types/node": "^26.6.6",
+    "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vue-tsc": "^3.3.12"
+    "vue-tsc": "^3.3.14"
   },
   "engines": {
-    "node": "^22.19.0 || ^24.11.0 || >=26.0.0",
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
     "npm": ">=11.21.0"
   },
-  "packageManager": "npm@12.2.0",
+  "packageManager": "npm@12.2.1",
   "overrides": {
     "esbuild@~0.27": "^0.28.2",
     "esbuild@^0.27": "^0.28.2",
-    "glob@^10": "^13.0.6",
+    "glob@^10": "^14.0.3",
+    "glob@^13": "^14.0.3",
+    "minimatch@^10": "^11.0.4",
+    "zod": "$zod",
     "koa": "^2.16.4",
     "minimatch@^3": "^3.1.5",
     "minimatch@^9": "^9.0.7",

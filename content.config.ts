@@ -1,4 +1,5 @@
-import { defineCollection, z } from "@nuxt/content";
+import { defineCollection } from "@nuxt/content";
+import { z } from "zod";
 
 export const collections = {
   // 把 blog 目錄下所有 md 當成 posts 集合

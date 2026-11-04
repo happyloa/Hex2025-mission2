@@ -9,8 +9,8 @@
 
 ## 使用技術
 
-- [Nuxt 4.5.2](https://nuxt.com/)（Vue 加強版，對應 Vue 3.5.43）
-- [Tailwind CSS 4.3.3](https://tailwindcss.com/)，透過官方 Vite 插件整合
+- [Nuxt 4.6.4](https://nuxt.com/)（Vue 加強版，對應 Vue 3.5.44）
+- [Tailwind CSS 4.3.4](https://tailwindcss.com/)，透過官方 Vite 插件整合
 
 ## 開發環境設置
 
@@ -22,7 +22,7 @@
 
 ## 快速開始
 
-請使用 Node.js 22.19.0 以上的 22.x、24.11.0 以上的 24.x，或 26.x 以上版本；npm 至少需要 11.21.0。建議使用 npm 12.2.0，搭配 Node.js 22.22.2 以上、24.15.0 以上或 26.x 以上版本。
+請使用 Node.js 22.22.2 以上的 22.x、24.15.0 以上的 24.x，或 26.x 以上版本；npm 至少需要 11.21.0，建議使用 npm 12.2.1。
 
 **專案設置（Project setup）**
 
@@ -70,7 +70,9 @@ npm 11.21.0 以上支援 `package.json` 的 `allowScripts`，目前只允許已�
 
 型別檢查使用 Microsoft 官方 `@typescript/typescript6` 相容套件，透過 npm alias 提供 `typescript`。vue-tsc 目前仍需 TypeScript 6 的 JavaScript 編譯器介面。
 
-截至 2026/10/03，npm audit 仍會列出 12 項高風險相依項目，根源是尚無修補版的 [braces 深層巢狀 pattern 漏洞](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) 與 [node-forge RSA 簽章驗證漏洞](https://github.com/advisories/GHSA-86w9-cpqp-85rv)。Nuxt、Nuxt Content 和 Nitro 仍依賴這些套件。`npm audit fix --force` 建議降級到舊版 Nuxt 與 Content，無法作為本次升級的修復方式；待上游發布修補版本後需再次更新與驗證。
+2026/11/04 更新後，`npm audit` 剩下 7 項 low，皆來自 Nitro 建置依賴 `@rollup/plugin-node-resolve` 使用的 [deepmerge 原型污染漏洞](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)。上游尚無修補版；本專案未直接使用 deepmerge 處理使用者輸入，建置時也不應載入不可信任的設定。其餘 high、moderate、critical 漏洞已透過套件更新修復。待上游發布修補版後需重新稽核；請勿使用會降級框架的 `npm audit fix --force`。
+
+`overrides` 將 glob 與 minimatch 提升至修補版，並統一使用 Zod 4.6.7 以上版本。Content schema 從 `zod` 匯入，使用 Nuxt Content 的 Zod 4 支援，避免繼續載入有漏洞的 Zod 3。
 
 Windows 正式建置仍有 Rolldown 插件耗時、Nitro 模組解析與 Node DEP0155 棄用警告。本次乾淨安裝沒有 npm WARN，型別檢查、正式建置與桌機／手機頁面驗證皆已通過。
 
@@ -127,13 +129,13 @@ content
 
 ## 使用的套件 & 工具
 
-- [Nuxt Content 3.16.1](https://content.nuxt.com/)
-- [Nuxt Fonts 0.14.0](https://fonts.nuxt.com/)
-- [Tailwind CSS 4.3.3](https://tailwindcss.com/)
+- [Nuxt Content 3.16.2](https://content.nuxt.com/)
+- [Nuxt Fonts 1.2.0](https://fonts.nuxt.com/)
+- [Tailwind CSS 4.3.4](https://tailwindcss.com/)
 - [Nuxt Google Tag 5.0.0](https://nuxt.com/modules/gtag/)
 - [Nuxt Clarity Analytics](https://npm.im/nuxt-clarity-analytics)
 - [Nuxt AOS 1.2.6](https://nuxt.com/modules/aos)
-- [Vue Router 5.3.1](https://router.vuejs.org/)
+- [Vue Router 5.4.0](https://router.vuejs.org/)
 - [better-sqlite3 13.0.3](https://github.com/WiseLibs/better-sqlite3)
 - [TinyPNG](https://tinypng.com/)
 - [ChatGPT o4-mini-high](https://openai.com/)
