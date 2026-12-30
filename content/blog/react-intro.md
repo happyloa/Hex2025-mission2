@@ -40,7 +40,7 @@ JSX 讓你在 JavaScript 中直接撰寫類似 HTML 的語法，搭配元件化�
    }
    ```
 2. 嘗試把頁面拆分成父子元件，並用 props 傳遞資料。
-3. 參考官方文件 [Quick Start](https://react.dev/learn){target="\_blank"}，深入理解其運作原理。
+3. 參考官方文件 [Quick Start](https://react.dev/learn)，深入理解其運作原理。
 
 ::
 

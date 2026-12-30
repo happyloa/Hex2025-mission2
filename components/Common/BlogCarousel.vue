@@ -21,6 +21,7 @@ const { data: posts } = await useAsyncData("blog-carousel", () =>
 const container = ref<HTMLElement | null>(null);
 const trackRef = ref<HTMLElement | null>(null);
 const slideWidth = ref(0);
+const isMounted = ref(false); // 未執行 JS 時，畫面外的卡片仍可操作
 let resizeObserver: ResizeObserver | undefined;
 let resizeFrame = 0;
 
@@ -57,11 +58,15 @@ function next() {
 function prev() {
   if (!isFirst.value) current.value--;
 }
-function keyHandler(e: KeyboardEvent) {
+async function keyHandler(e: KeyboardEvent) {
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     e.preventDefault();
+    const slide = (e.target as HTMLElement).closest("li");
     if (e.key === "ArrowLeft") prev();
     else next();
+    // 焦點所在的卡片移出畫面後會變成 inert，把焦點交回輪播容器
+    await nextTick();
+    if (slide?.inert) container.value?.focus({ preventScroll: true });
   }
 }
 
@@ -72,8 +77,7 @@ const dragDelta = ref(0);
 const enableTran = ref(true);
 
 const movedEnough = ref(false); // 達到拖曳門檻？
-const suppressOneClick = ref(false); // 吞掉下一個 click（僅拖曳後）
-let clickSuppressPx = 6;
+let dragStartPx = 8; // 拖曳門檻
 const capturedId = ref<number | null>(null); // 目前是否有 capture
 
 function onPointerDown(e: PointerEvent) {
@@ -83,7 +87,7 @@ function onPointerDown(e: PointerEvent) {
   dragDelta.value = 0;
   movedEnough.value = false;
   enableTran.value = false;
-  clickSuppressPx = e.pointerType === "mouse" ? 8 : 14;
+  dragStartPx = e.pointerType === "mouse" ? 8 : 14;
   capturedId.value = null;
 }
 
@@ -92,7 +96,7 @@ function onPointerMove(e: PointerEvent) {
   dragDelta.value = e.clientX - startX.value;
 
   // 一旦判定為拖曳，這時才開始 capture，確保之後 move/up 都穩定送到軌道
-  if (!movedEnough.value && Math.abs(dragDelta.value) >= clickSuppressPx) {
+  if (!movedEnough.value && Math.abs(dragDelta.value) >= dragStartPx) {
     movedEnough.value = true;
     if (capturedId.value == null) {
       trackRef.value?.setPointerCapture(e.pointerId);
@@ -125,23 +129,13 @@ function onPointerUp(e: PointerEvent) {
     capturedId.value = null;
   }
 
-  // 有拖曳過 → 吞掉接下來的一次 click；沒拖曳 → 不動它，讓連結正常導頁
-  if (movedEnough.value) suppressOneClick.value = true;
   movedEnough.value = false;
-}
-
-// 維持你目前的 onCardClick（掛在 NuxtLink 上）
-function onCardClick(e: MouseEvent) {
-  if (suppressOneClick.value) {
-    e.preventDefault();
-    e.stopPropagation();
-    suppressOneClick.value = false;
-  }
 }
 
 /* ---------- 10. mounted / unmounted ---------- */
 onMounted(() => {
   updateDims();
+  isMounted.value = true;
   resizeObserver = new ResizeObserver(() => {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(updateDims);
@@ -230,83 +224,24 @@ const isLast = computed(
         @pointerup="onPointerUp"
         @pointercancel="onPointerUp"
         @pointerleave="onPointerUp"
+        @dragstart.prevent
         style="touch-action: pan-y"
       >
         <li
           v-for="(post, idx) in slides"
           :key="idx"
+          :inert="isMounted && (idx < current || idx >= current + perView)"
           class="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3"
         >
-          <NuxtLink :to="post.slug" draggable="false" @click="onCardClick">
-            <article class="group relative" draggable="false">
-              <figure
-                class="mb-4 overflow-hidden border border-bgc-dark"
-                draggable="false"
-              >
-                <picture draggable="false">
-                  <source
-                    media="(max-width:1024px)"
-                    :srcset="post.mobileCover"
-                    width="351"
-                    height="200"
-                    draggable="false"
-                  />
-                  <img
-                    :src="post.desktopCover"
-                    :alt="post.title + ' 文章圖片'"
-                    width="416"
-                    height="200"
-                    class="block aspect-[3/2] w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:rotate-2 lg:aspect-[16/9]"
-                    loading="lazy"
-                    draggable="false"
-                    @dragstart.prevent
-                    decoding="async"
-                  />
-                </picture>
-              </figure>
-
-              <time class="mb-1 text-fs-6">{{ useFormatDate(post.date) }}</time>
-              <ul class="mb-1 flex flex-wrap gap-x-2 gap-y-1">
-                <li v-for="t in post.tags" :key="t" class="text-fs-4 text-blue">
-                  #{{ t }}
-                </li>
-                <li
-                  v-if="post.isPopular"
-                  class="rounded-full bg-blue px-3 py-1.5 text-fs-6-bold text-white"
-                >
-                  人氣文章
-                </li>
-                <li
-                  v-if="idx === 0"
-                  class="rounded-full bg-blue px-3 py-1.5 text-fs-6-bold text-white"
-                >
-                  最新文章
-                </li>
-              </ul>
-              <h3 class="mb-2 text-fs-3-bold">{{ post.title }}</h3>
-              <p class="line-clamp mb-4 text-fs-6 text-content">
-                {{ post.description }}
-              </p>
-              <span
-                class="inline-block rounded-full border border-black px-4 py-2 text-fs-6 text-content transition group-hover:bg-content group-hover:text-white"
-                draggable="false"
-              >
-                閱讀內文
-              </span>
-            </article>
-          </NuxtLink>
+          <CommonPostCard
+            :post="post"
+            :is-latest="idx === 0"
+            image-class="aspect-[3/2] object-cover lg:aspect-[16/9]"
+            tags-class="mb-1"
+            draggable="false"
+          />
         </li>
       </ul>
     </div>
   </div>
 </template>
-
-<style scoped>
-.line-clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-</style>

@@ -3,7 +3,11 @@
 const props = defineProps<{
   href: string;
   target?: "_blank" | "_self" | "_parent" | "_top";
+  rel?: string;
 }>();
+
+// 只有 http(s) 連結才另開分頁，mailto: 等連結維持瀏覽器預設行為
+const isExternal = /^https?:/.test(props.href);
 </script>
 
 <template>
@@ -17,12 +21,16 @@ const props = defineProps<{
     <slot />
   </NuxtLink>
 
-  <!-- 否則當成外部連結，用 <a> 並支援 target -->
+  <!-- 否則用 <a> 並支援 target -->
   <a
     v-else
     :href="props.href"
-    :target="props.target || '_blank'"
-    rel="noopener noreferrer"
+    :target="props.target || (isExternal ? '_blank' : undefined)"
+    :rel="
+      isExternal
+        ? [props.rel, 'noopener noreferrer'].filter(Boolean).join(' ')
+        : props.rel
+    "
     class="text-fs-6 text-blue hover:underline"
   >
     <slot />

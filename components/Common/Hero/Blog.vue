@@ -69,7 +69,7 @@ defineProps({
           v-if="!hidePreview"
           data-aos="fade-up"
           data-aos-delay="200"
-          class="line-clamp | mb-4 text-fs-6 lg:max-w-[636px]"
+          class="mb-4 line-clamp-2 text-fs-6 lg:max-w-[636px]"
         >
           {{ post.description }}
         </p>
@@ -85,13 +85,3 @@ defineProps({
     </div>
   </section>
 </template>
-
-<style scoped>
-.line-clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-</style>

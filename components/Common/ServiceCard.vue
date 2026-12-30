@@ -57,7 +57,7 @@ defineProps({
     >
       <img
         src="/icon/dash.png"
-        alt="裝飾線條"
+        alt=""
         loading="lazy"
         width="40"
         height="40"

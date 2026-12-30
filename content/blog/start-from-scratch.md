@@ -49,7 +49,7 @@ isPopular: false
 建議做法：
 
 1. 先掌握基礎 CSS 後，再學習 SASS 或 LESS 這類預處理器，提升樣式開發效率。
-2. 善用 [CSS-Tricks](https://css-tricks.com/){target="\_blank"} 等資源，了解常見版型技巧。
+2. 善用 [CSS-Tricks](https://css-tricks.com/) 等資源，了解常見版型技巧。
 
 ::
 
@@ -120,7 +120,7 @@ isPopular: false
 ### 多參加前端挑戰 / Hackathon
 
 - 在實作中快速累積經驗，也能認識更多同好。
-- 像是 [Frontend Mentor](https://www.frontendmentor.io/){target="\_blank"} 提供多種真實設計稿，可練習切版與互動。
+- 像是 [Frontend Mentor](https://www.frontendmentor.io/) 提供多種真實設計稿，可練習切版與互動。
 
 ::
 

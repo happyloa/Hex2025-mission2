@@ -13,13 +13,6 @@ export default <Partial<Config>>{
         blue: "#0027D5",
       },
       fontSize: {
-        "head-1": [
-          "7.5rem",
-          {
-            fontWeight: "900",
-            lineHeight: "1.5",
-          },
-        ],
         "head-1-sm": [
           "3.25rem",
           {
@@ -107,5 +100,4 @@ export default <Partial<Config>>{
       },
     },
   },
-  plugins: [],
 };

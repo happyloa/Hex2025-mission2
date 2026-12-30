@@ -1,4 +1,6 @@
 <script setup>
+import { NuxtLink } from "#components";
+
 const route = useRoute();
 
 definePageMeta({
@@ -25,8 +27,6 @@ useSeoMeta({
   ogTitle: post.value.title,
   description: post.value.description,
   ogDescription: post.value.description,
-  ogImage: "/ogImage.webp",
-  twitterCard: "/ogImage.webp",
 });
 
 // 抓取所有文章列表，依日期由新到舊排序，用於計算上一篇 / 下一篇
@@ -59,26 +59,11 @@ const nextItem = computed(() => {
   if (index <= 0) return null;
   return postList.value?.[index - 1] ?? null;
 });
-
-// 依既有 hasPrev / hasNext 推導是否停用（＝顯示但不可點）
-const prevDisabled = computed(() => !prevItem.value);
-const nextDisabled = computed(() => !nextItem.value);
-
-// 停用時 fallback 到本頁，避免死連結
-const prevTo = computed(
-  () => prevItem.value?.slug ?? prevItem.value?.path ?? route.path,
-);
-const nextTo = computed(
-  () => nextItem.value?.slug ?? nextItem.value?.path ?? route.path,
-);
 </script>
 
 <template>
   <CommonHeroBlog :post="post" hidePreview />
-  <section
-    v-if="post"
-    class="mx-auto max-w-[1920px] border border-secondary bg-bgc px-3 py-16 md:py-20"
-  >
+  <LayoutContainer>
     <!-- 正文，ContentRenderer 會自動把 Markdown 轉成 HTML + Vue 元件 -->
     <ContentRenderer
       :value="post"
@@ -89,44 +74,44 @@ const nextTo = computed(
       data-aos="fade-up"
       class="mx-auto flex max-w-[636px] flex-wrap items-center justify-between gap-6 text-fs-6 whitespace-nowrap text-content"
     >
-      <NuxtLink
-        :to="prevTo"
-        prefetch
+      <!-- 沒有上一篇 / 下一篇時改用 span，顯示但不可點也不可聚焦 -->
+      <component
+        :is="prevItem ? NuxtLink : 'span'"
+        :to="prevItem?.slug"
+        :role="prevItem ? undefined : 'link'"
+        :aria-disabled="prevItem ? undefined : true"
         class="flex items-center gap-1 rounded-full border border-black px-4 py-2 transition-all hover:-translate-x-1"
-        :class="prevDisabled ? 'pointer-events-none opacity-25' : ''"
+        :class="prevItem ? '' : 'pointer-events-none opacity-25'"
       >
         <img
           src="/icon/prev.webp"
-          alt="箭頭 icon"
+          alt=""
           loading="lazy"
           width="24"
           height="24"
           decoding="async"
         />
         上一篇
-      </NuxtLink>
-      <NuxtLink
-        :to="nextTo"
-        prefetch
+      </component>
+      <component
+        :is="nextItem ? NuxtLink : 'span'"
+        :to="nextItem?.slug"
+        :role="nextItem ? undefined : 'link'"
+        :aria-disabled="nextItem ? undefined : true"
         class="flex items-center gap-1 rounded-full border border-black px-4 py-2 transition-all hover:translate-x-1"
-        :class="nextDisabled ? 'pointer-events-none opacity-25' : ''"
+        :class="nextItem ? '' : 'pointer-events-none opacity-25'"
       >
         下一篇
         <img
           src="/icon/next.webp"
-          alt="箭頭 icon"
+          alt=""
           loading="lazy"
           width="24"
           height="24"
           decoding="async"
         />
-      </NuxtLink>
+      </component>
     </nav>
-  </section>
-
-  <!-- loading / not found 處理 -->
-  <p v-else class="py-10 text-center text-fs-2 text-content">
-    文章載入中或不存在🥲
-  </p>
+  </LayoutContainer>
   <CommonSocialLinks />
 </template>

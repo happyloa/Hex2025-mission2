@@ -6,9 +6,15 @@ useSeoMeta({
     "Alyse Wang — 專精於 React 與 Vue 的前端工程師與技術顧問，提供履歷健檢、線上諮詢、實務開發與企業內訓等專業服務，幫助你提升技術力與職涯競爭力。",
   ogDescription:
     "Alyse Wang — 專精於 React 與 Vue 的前端工程師與技術顧問，提供履歷健檢、線上諮詢、實務開發與企業內訓等專業服務，幫助你提升技術力與職涯競爭力。",
-  ogImage: "/ogImage.webp",
-  twitterCard: "/ogImage.webp",
 });
+
+const contacts = [
+  { icon: "youtube", label: "Youtube 職涯諮詢室" },
+  { icon: "podcast", label: "podcast 職涯諮詢室" },
+  { icon: "facebook", label: "Facebook 前端社群" },
+  { icon: "linkedin", label: "linkedin 職涯交流" },
+  { icon: "instagram", label: "Instagram 日常分享" },
+];
 </script>
 
 <template>
@@ -108,7 +114,7 @@ useSeoMeta({
         >
           <img
             src="/icon/dash.png"
-            alt="裝飾線條"
+            alt=""
             class="mb-6"
             loading="lazy"
             width="40"
@@ -130,7 +136,7 @@ useSeoMeta({
         >
           <img
             src="/icon/dash.png"
-            alt="裝飾線條"
+            alt=""
             class="mb-6"
             loading="lazy"
             width="40"
@@ -234,15 +240,19 @@ useSeoMeta({
           <input
             type="text"
             name="FNAME"
+            aria-label="姓名"
+            autocomplete="name"
             placeholder="請輸入您的大名"
-            class="mb-2 w-full bg-bgc-dark px-4 py-2 placeholder:text-content focus:outline-0"
+            class="mb-2 w-full bg-bgc-dark px-4 py-2 placeholder:text-content"
           />
           <input
             type="email"
             name="EMAIL"
+            aria-label="電子信箱"
+            autocomplete="email"
             placeholder="請輸入您的電子信箱"
             required
-            class="mb-6 w-full bg-bgc-dark px-4 py-2 placeholder:text-content focus:outline-0"
+            class="mb-6 w-full bg-bgc-dark px-4 py-2 placeholder:text-content"
           />
           <input type="hidden" name="tags" value="1178243,1178244" />
           <!-- Honeypot 隱藏欄位，防止機器人 -->
@@ -283,7 +293,7 @@ useSeoMeta({
           </div>
           <img
             src="/icon/arrow-right.webp"
-            alt="聯繫我"
+            alt=""
             class="h-6 w-6"
             loading="lazy"
             width="24"
@@ -292,7 +302,12 @@ useSeoMeta({
           />
         </a>
       </li>
-      <li data-aos="fade-right" data-aos-delay="100">
+      <li
+        v-for="({ icon, label }, index) in contacts"
+        :key="icon"
+        data-aos="fade-right"
+        :data-aos-delay="(index + 1) * 100"
+      >
         <a
           href="#"
           target="_blank"
@@ -300,130 +315,18 @@ useSeoMeta({
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <img
-              src="/icon/youtube.webp"
-              alt="youtube icon"
+              :src="`/icon/${icon}.webp`"
+              alt=""
               loading="lazy"
               width="44"
               height="44"
               decoding="async"
             />
-            <span class="lg:text-fs-3">Youtube 職涯諮詢室</span>
+            <span class="lg:text-fs-3">{{ label }}</span>
           </div>
           <img
             src="/icon/arrow-right.webp"
-            alt="聯繫我"
-            class="h-6 w-6"
-            loading="lazy"
-            width="24"
-            height="24"
-            decoding="async"
-          />
-        </a>
-      </li>
-      <li data-aos="fade-right" data-aos-delay="200">
-        <a
-          href="#"
-          target="_blank"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
-        >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img
-              src="/icon/podcast.webp"
-              alt="podcast icon"
-              loading="lazy"
-              width="44"
-              height="44"
-              decoding="async"
-            />
-            <span class="lg:text-fs-3">podcast 職涯諮詢室</span>
-          </div>
-          <img
-            src="/icon/arrow-right.webp"
-            alt="聯繫我"
-            class="h-6 w-6"
-            loading="lazy"
-            width="24"
-            height="24"
-            decoding="async"
-          />
-        </a>
-      </li>
-      <li data-aos="fade-right" data-aos-delay="300">
-        <a
-          href="#"
-          target="_blank"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
-        >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img
-              src="/icon/facebook.webp"
-              alt="facebook icon"
-              loading="lazy"
-              width="44"
-              height="44"
-              decoding="async"
-            />
-            <span class="lg:text-fs-3">Facebook 前端社群</span>
-          </div>
-          <img
-            src="/icon/arrow-right.webp"
-            alt="聯繫我"
-            class="h-6 w-6"
-            loading="lazy"
-            width="24"
-            height="24"
-            decoding="async"
-          />
-        </a>
-      </li>
-      <li data-aos="fade-right" data-aos-delay="400">
-        <a
-          href="#"
-          target="_blank"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
-        >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img
-              src="/icon/linkedin.webp"
-              alt="linkedin icon"
-              loading="lazy"
-              width="44"
-              height="44"
-              decoding="async"
-            />
-            <span class="lg:text-fs-3">linkedin 職涯交流</span>
-          </div>
-          <img
-            src="/icon/arrow-right.webp"
-            alt="聯繫我"
-            class="h-6 w-6"
-            loading="lazy"
-            width="24"
-            height="24"
-            decoding="async"
-          />
-        </a>
-      </li>
-      <li data-aos="fade-right" data-aos-delay="500">
-        <a
-          href="#"
-          target="_blank"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
-        >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <img
-              src="/icon/instagram.webp"
-              alt="instagram icon"
-              loading="lazy"
-              width="44"
-              height="44"
-              decoding="async"
-            />
-            <span class="lg:text-fs-3">Instagram 日常分享</span>
-          </div>
-          <img
-            src="/icon/arrow-right.webp"
-            alt="聯繫我"
+            alt=""
             class="h-6 w-6"
             loading="lazy"
             width="24"

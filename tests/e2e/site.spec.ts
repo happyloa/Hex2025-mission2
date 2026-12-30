@@ -46,6 +46,9 @@ test("search and client navigation preserve article content", async ({
   await page.goto("/blog");
   const articles = page.getByTestId("blog-results").locator("article");
   await expect(articles).toHaveCount(posts.length - 1);
+  const newest = await page.locator("main h2").first().innerText();
+  await page.getByRole("textbox", { name: "搜尋文章" }).fill(newest);
+  await expect(articles.getByRole("heading", { name: newest })).toBeVisible();
   await page.getByRole("textbox", { name: "搜尋文章" }).fill("typescript");
   await expect(articles).toHaveCount(1);
   await articles.locator("..").click();
@@ -89,6 +92,25 @@ test("carousel responds to controls, keyboard and resize", async ({ page }) => {
     .toBeLessThan(2);
   for (let i = 0; i < 12 && (await next.isEnabled()); i++) await next.click();
   await expect(next).toBeDisabled();
+});
+
+test("carousel keeps keyboard focus on visible slides", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "部落格精選" });
+  const track = carousel.locator("ul").first();
+  const slides = track.locator(":scope > li");
+  await expect(slides.last()).toHaveJSProperty("inert", true);
+  const scrollLeft = () => track.evaluate((el) => el.parentElement!.scrollLeft);
+  await carousel.focus();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    expect(await scrollLeft()).toBe(0);
+  }
+  await slides.first().getByRole("link").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(carousel).toBeFocused();
+  await expect(slides.first()).toHaveJSProperty("inert", true);
+  expect(await scrollLeft()).toBe(0);
 });
 
 test("content remains readable without JavaScript", async ({
@@ -180,7 +202,7 @@ test("responsive layouts and local fonts load at each breakpoint", async ({
     if (/fonts\.(googleapis|gstatic)\.com/.test(request.url()))
       externalFonts.push(request.url());
   });
-  for (const width of [360, 640, 768, 1024, 1280, 1920]) {
+  for (const width of [320, 360, 640, 768, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/", "/blog", "/blog/seo"]) {
       await page.goto(path);

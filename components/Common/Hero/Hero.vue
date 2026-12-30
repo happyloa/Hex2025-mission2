@@ -53,7 +53,7 @@ defineProps({
       :class="noIntro ? 'p-6' : 'px-6 pt-6 pb-[200px]'"
     >
       <h1
-        class="mb-3 text-head-1-sm whitespace-nowrap xl:text-[clamp(3.25rem,6.25vw,7.5rem)]"
+        class="mb-3 text-head-1-sm whitespace-nowrap max-[359px]:whitespace-normal xl:text-[clamp(3.25rem,6.25vw,7.5rem)]"
       >
         {{ title }}
       </h1>

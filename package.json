@@ -10,15 +10,15 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test:e2e": "playwright test",
-    "check:format": "prettier --check package.json nuxt.config.ts content.config.ts tsconfig.json .prettierrc assets/css/main.css assets/css/fonts.css tailwind.config.ts app.vue \"components/**/*.vue\" \"pages/**/*.vue\" \"plugins/**/*.ts\" \"build/**/*.ts\" playwright.config.ts \"tests/**/*.ts\" vercel.json"
+    "check:format": "prettier --check package.json nuxt.config.ts content.config.ts tsconfig.json .prettierrc assets/css/main.css assets/css/fonts.css tailwind.config.ts app.vue \"components/**/*.vue\" \"pages/**/*.vue\" \"plugins/**/*.ts\" \"build/**/*.ts\" \"composables/**/*.ts\" playwright.config.ts \"tests/**/*.ts\" vercel.json"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.1",
     "@nuxt/fonts": "^1.2.2",
     "@tailwindcss/vite": "^4.3.5",
+    "aos": "^2.3.4",
     "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1",
-    "nuxt-aos": "^1.2.6",
     "nuxt-clarity-analytics": "^0.0.9",
     "nuxt-gtag": "^5.1.0",
     "tailwindcss": "^4.3.5",
@@ -29,6 +29,7 @@
   "devDependencies": {
     "@fontsource-variable/noto-sans-tc": "^6.0.1",
     "@playwright/test": "^1.66.1",
+    "@types/aos": "^3.0.8",
     "@types/node": "^26.6.12",
     "@types/subset-font": "^2.3.0",
     "prettier": "^3.10.3",
@@ -43,24 +44,10 @@
   },
   "packageManager": "npm@12.2.1",
   "overrides": {
-    "esbuild@~0.27": "^0.28.2",
-    "esbuild@^0.27": "^0.28.2",
-    "glob@^10": "^14.0.3",
-    "glob@^13": "^14.0.3",
     "minimatch@^10": "^11.0.4",
     "zod": "$zod",
-    "koa": "^2.16.4",
-    "minimatch@^3": "^3.1.5",
-    "minimatch@^9": "^9.0.7",
-    "brace-expansion@^1": "^1.1.21",
-    "brace-expansion@^2": "^2.1.7",
-    "picomatch@^2": "^2.3.2",
-    "postcss-selector-parser@^6": "^6.1.4",
     "@mapbox/node-pre-gyp": {
       "tar": "^8.2.3"
-    },
-    "nuxt-aos": {
-      "@nuxt/devtools-kit": "^4.4.0"
     }
   },
   "allowScripts": {

@@ -52,7 +52,6 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "nuxt-clarity-analytics",
     "nuxt-gtag",
-    "nuxt-aos",
   ],
 
   gtag: {
@@ -67,13 +66,6 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcss()],
-  },
-
-  aos: {
-    duration: 750,
-    offset: 0,
-    easing: "ease-out-quart",
-    once: true,
   },
 
   runtimeConfig: {
