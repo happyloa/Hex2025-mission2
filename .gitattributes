@@ -1,0 +1,2 @@
+# 文字檔一律以 LF 儲存與檢出，避免 Windows 的 core.autocrlf 造成格式差異。
+* text=auto eol=lf

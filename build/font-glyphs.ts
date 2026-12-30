@@ -44,9 +44,13 @@ export async function localFontFaces(
     root,
     "node_modules/@fontsource-variable/noto-sans-tc",
   );
-  const ranges: Record<string, string> = JSON.parse(
-    readFileSync(join(packageRoot, "unicode.json"), "utf8"),
-  );
+  // Each @font-face block in the package stylesheet pairs a file with its range.
+  const sources = [
+    ...readFileSync(join(packageRoot, "wght.css"), "utf8").matchAll(
+      /url\(([^)]+\.woff2)\)[^}]*?unicode-range:\s*([^;]+);/g,
+    ),
+  ].map(([, file, unicode]) => ({ file: file!, unicode: unicode! }));
+  if (!sources.length) throw new Error("No font faces found in wght.css");
   const glyphs = [...collectFontGlyphs(rootUrl)];
   const cacheRoot = join(root, "node_modules/.cache/site-fonts");
   mkdirSync(cacheRoot, { recursive: true });
@@ -56,9 +60,9 @@ export async function localFontFaces(
   );
   const faces: FontFamilyManualOverride[] = [];
 
-  for (const [subset, unicode] of Object.entries(ranges)) {
+  for (const { file, unicode } of sources) {
     const intervals = unicode.split(",").map((range) => {
-      const [start, end = start] = range.slice(2).split("-");
+      const [start, end = start] = range.trim().slice(2).split("-");
       return [parseInt(start!, 16), parseInt(end!, 16)] as const;
     });
     const included = glyphs.filter((character) => {
@@ -72,13 +76,7 @@ export async function localFontFaces(
     )
       continue;
 
-    const original = readFileSync(
-      join(
-        packageRoot,
-        "files",
-        `noto-sans-tc-${subset.replace(/[\[\]]/g, "")}-wght-normal.woff2`,
-      ),
-    );
+    const original = readFileSync(join(packageRoot, file));
     const text = included.join("");
     // Some provider ranges include characters without outlines in this face.
     // Let the system fallback render them instead of emitting an empty font.
