@@ -5,8 +5,6 @@ import type { BlogCollectionItem } from "@nuxt/content";
  * @typedef {Object} Props
  * @property {Object} post - 文章資料
  * @property {Boolean} isLatest - 是否顯示最新文章標籤
- * @property {string} imageClass - 封面圖片的額外 class
- * @property {string} tagsClass - 標籤列的額外 class
  */
 defineProps<{
   post: Pick<
@@ -21,8 +19,6 @@ defineProps<{
     | "isPopular"
   >;
   isLatest?: boolean;
-  imageClass?: string;
-  tagsClass?: string;
 }>();
 </script>
 
@@ -43,15 +39,14 @@ defineProps<{
             :alt="post.title + '文章圖片'"
             width="416"
             height="200"
-            class="block w-full transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:rotate-2"
-            :class="imageClass"
+            class="block aspect-[351/200] w-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-110 group-hover:rotate-2 lg:aspect-[416/200]"
             loading="lazy"
             decoding="async"
           />
         </picture>
       </figure>
-      <time class="mb-1 text-fs-6">{{ useFormatDate(post.date) }}</time>
-      <ul class="flex flex-wrap gap-x-2 gap-y-1" :class="tagsClass">
+      <time class="mb-1 block text-fs-6">{{ useFormatDate(post.date) }}</time>
+      <ul class="flex flex-wrap gap-x-2 gap-y-1">
         <li v-for="tag in post.tags" :key="tag" class="text-fs-4 text-blue">
           #{{ tag }}
         </li>

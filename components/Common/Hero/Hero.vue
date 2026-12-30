@@ -50,7 +50,7 @@ defineProps({
     </figure>
     <div
       class="min-w-0 flex-1 content-center bg-[url('/mobile/home/hero-deco.webp')] bg-cover text-blue md:bg-[url('/desktop/home/hero-deco.webp')] lg:px-12 lg:py-0 xl:px-20"
-      :class="noIntro ? 'p-6' : 'px-6 pt-6 pb-[200px]'"
+      :class="noIntro ? 'p-6' : 'px-6 pt-6 pb-[200px] lg:max-xl:pb-20'"
     >
       <h1
         class="mb-3 text-head-1-sm whitespace-nowrap max-[359px]:whitespace-normal xl:text-[clamp(3.25rem,6.25vw,7.5rem)]"

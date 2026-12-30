@@ -9,8 +9,8 @@
 
 ## 使用技術
 
-- [Nuxt 4.6.4](https://nuxt.com/)（Vue 加強版，對應 Vue 3.5.44）
-- [Tailwind CSS 4.3.4](https://tailwindcss.com/)，透過官方 Vite 插件整合
+- [Nuxt 4.7.1](https://nuxt.com/)（Vue 加強版，對應 Vue 3.5.48）
+- [Tailwind CSS 4.3.5](https://tailwindcss.com/)，透過官方 Vite 插件整合
 
 ## 快速開始
 
@@ -48,4 +48,4 @@ npm audit
 
 - 文章位於 `content/blog`。新增文章或頁面文字後請重新建置，讓字元納入本機字型子集；字型由網站自行提供。
 - `allowScripts` 僅允許指定 esbuild 版本的安裝腳本，並停用 better-sqlite3 的安裝腳本。型別檢查透過 npm alias 使用 `@typescript/typescript6`。
-- 2026/11/04 的套件稽核剩餘 7 項 low，均來自建置依賴的 [deepmerge 漏洞](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)，當時尚無修補版。保留安全性 `overrides`，後續更新再稽核。
+- 2026/12/30 的套件稽核為 0 項漏洞。`overrides` 將 minimatch、zod 與 `@mapbox/node-pre-gyp` 使用的 tar 固定在已修補版本，移除任何一項都會讓漏洞再次出現；上游更新後再重新檢查。

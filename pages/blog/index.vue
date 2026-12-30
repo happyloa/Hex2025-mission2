@@ -41,7 +41,7 @@ const filteredPosts = computed(() => {
 
 <template>
   <CommonHero noIntro title="BLOG" subtitle="前端工程師 & 職涯諮詢師" />
-  <CommonHeroBlog v-if="posts?.[0]" :post="posts[0]" />
+  <CommonHeroBlog v-if="posts?.[0]" :post="posts[0]" isLatest />
   <LayoutContainer>
     <div data-aos="fade-up" class="relative mb-10">
       <img
@@ -60,7 +60,7 @@ const filteredPosts = computed(() => {
         id="search"
         aria-label="搜尋文章"
         placeholder="搜尋你感興趣的文章"
-        class="max-w-full rounded-full border border-content py-4 pr-12 pl-[50px] text-fs-6 text-content placeholder:text-content"
+        class="w-full rounded-full border border-content py-4 pr-12 pl-[50px] text-fs-6 text-content placeholder:text-content sm:max-w-[416px]"
       />
     </div>
     <div class="mb-10" data-testid="blog-results">
@@ -94,7 +94,7 @@ const filteredPosts = computed(() => {
             decoding="async"
           />
         </li>
-        <li class="w-10 cursor-pointer">1</li>
+        <li class="w-10 cursor-pointer text-blue" aria-current="page">1</li>
         <li class="w-10 cursor-pointer">2</li>
         <li class="w-10 cursor-pointer">3</li>
         <li class="w-10 cursor-pointer">4</li>

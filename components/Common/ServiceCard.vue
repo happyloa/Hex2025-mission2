@@ -32,10 +32,10 @@ defineProps({
     class="relative flex flex-col"
     :class="reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'"
   >
-    <figure>
+    <figure class="lg:w-[636px]">
       <picture>
         <source
-          media="(max-width: 1024px)"
+          media="(max-width: 1023px)"
           :srcset="`/mobile/home/${image}.webp`"
           width="351"
           height="176"

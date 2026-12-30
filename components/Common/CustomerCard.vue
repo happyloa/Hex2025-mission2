@@ -35,11 +35,11 @@ defineProps({
     />
     <h3 class="mb-2 text-fs-4-bold">{{ title }}</h3>
     <ul
-      class="mb-4 list-inside list-image-[url('/avatar/check.webp')] text-fs-6 text-content"
+      class="mb-4 list-inside list-image-[url('/avatar/check.webp')] space-y-2 text-fs-6 text-content"
     >
       <li v-for="(item, index) in list" :key="index">{{ item }}</li>
     </ul>
-    <hr class="mb-4 border-b border-content" />
+    <hr class="mb-4 border-content" />
     <button
       type="button"
       class="rounded-full border border-black px-4 py-2 text-fs-6 text-content transition-all hover:bg-black hover:text-[#F5F5F5]"

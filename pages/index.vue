@@ -20,7 +20,7 @@ const contacts = [
 <template>
   <CommonHero title="Alyse Wang" subtitle="前端工程師 & 職涯諮詢師" />
   <section
-    class="relative mx-auto max-w-[1920px] border-b border-secondary bg-bgc px-3 pt-[312px] pb-16 md:pt-[282px] md:pb-20"
+    class="mx-auto max-w-[1920px] border-b border-secondary bg-bgc px-3 pb-16 md:pb-20"
   >
     <AtomIntro />
     <div class="mx-auto max-w-[1296px]">
@@ -87,7 +87,7 @@ const contacts = [
         <figure>
           <picture>
             <source
-              media="(max-width: 768px)"
+              media="(max-width: 767px)"
               srcset="/mobile/home/consultation.webp"
               width="303"
               height="578"
@@ -283,10 +283,10 @@ const contacts = [
       <li data-aos="fade-right">
         <a
           href="mailto:alysewang@hexschool.com"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black pb-4"
+          class="flex flex-col items-start gap-2 border-b border-black pb-4 md:flex-row md:items-center md:justify-between"
         >
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span class="break-all underline lg:text-fs-2"
+            <span class="break-all underline lg:text-fs-2 lg:leading-10"
               >alysewang@hexschool.com</span
             >
             <span class="lg:text-fs-3">合作洽談</span>
@@ -311,9 +311,9 @@ const contacts = [
         <a
           href="#"
           target="_blank"
-          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black py-4"
+          class="flex flex-col items-start gap-2 border-b border-black pt-6 pb-4 md:flex-row md:items-center md:justify-between md:pt-4"
         >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="flex flex-wrap items-center gap-2">
             <img
               :src="`/icon/${icon}.webp`"
               alt=""

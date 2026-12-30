@@ -176,7 +176,7 @@ const isLast = computed(
   >
     <!-- 上一張按鈕 -->
     <button
-      class="absolute right-20 bottom-0 z-10 h-[44px] w-[44px] rounded-full shadow-sm transition-all 2xl:top-1/2 2xl:-left-12 2xl:-translate-y-1/2"
+      class="absolute right-20 bottom-0 z-10 h-[44px] w-[44px] rounded-full shadow-sm transition-all 2xl:top-1/2 2xl:-left-14 2xl:-translate-y-1/2"
       :class="{
         'pointer-events-none opacity-25': isFirst,
         'opacity-100': !isFirst,
@@ -195,7 +195,7 @@ const isLast = computed(
     </button>
     <!-- 下一張按鈕 -->
     <button
-      class="absolute right-3 bottom-0 z-10 h-[44px] w-[44px] rounded-full shadow-sm transition-all 2xl:top-1/2 2xl:-right-12 2xl:-translate-y-1/2"
+      class="absolute right-3 bottom-0 z-10 h-[44px] w-[44px] rounded-full shadow-sm transition-all 2xl:top-1/2 2xl:-right-14 2xl:-translate-y-1/2"
       :class="{
         'pointer-events-none opacity-25': isLast,
         'opacity-100': !isLast,
@@ -236,8 +236,6 @@ const isLast = computed(
           <CommonPostCard
             :post="post"
             :is-latest="idx === 0"
-            image-class="aspect-[3/2] object-cover lg:aspect-[16/9]"
-            tags-class="mb-1"
             draggable="false"
           />
         </li>

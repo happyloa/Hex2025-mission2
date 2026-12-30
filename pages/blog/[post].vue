@@ -62,7 +62,7 @@ const nextItem = computed(() => {
 </script>
 
 <template>
-  <CommonHeroBlog :post="post" hidePreview />
+  <CommonHeroBlog :post="post" :isLatest="currentIndex === 0" hidePreview />
   <LayoutContainer>
     <!-- 正文，ContentRenderer 會自動把 Markdown 轉成 HTML + Vue 元件 -->
     <ContentRenderer

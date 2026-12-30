@@ -2,9 +2,14 @@
 /**
  * @typedef {Object} Props
  * @property {Boolean} hidePreview - 隱藏摘要跟閱讀內文按鈕
+ * @property {Boolean} isLatest - 是否顯示最新文章標籤
  */
 defineProps({
   hidePreview: {
+    type: Boolean,
+    default: false,
+  },
+  isLatest: {
     type: Boolean,
     default: false,
   },
@@ -19,9 +24,9 @@ defineProps({
   <!-- 部落格主視覺：顯示傳入文章的封面、標題與摘要 -->
   <section
     v-if="post"
-    class="mx-auto flex max-w-[1920px] flex-col border border-secondary lg:flex-row"
+    class="mx-auto flex max-w-[1920px] flex-col border border-secondary bg-bgc lg:flex-row"
   >
-    <figure class="w-full overflow-hidden lg:w-1/2 lg:shrink-0">
+    <figure class="w-full overflow-hidden lg:w-[calc(50%-12px)] lg:shrink-0">
       <picture>
         <source
           media="(max-width: 768px)"
@@ -41,7 +46,7 @@ defineProps({
         />
       </picture>
     </figure>
-    <div class="min-w-0 flex-1 content-center px-3 py-12 lg:px-6 lg:py-0">
+    <div class="min-w-0 flex-1 content-center px-[11px] py-12 lg:px-6 lg:py-0">
       <time class="mb-1 block text-fs-6">
         {{ useFormatDate(post.date) }}
       </time>
@@ -55,14 +60,17 @@ defineProps({
           <span v-if="idx < post.tags.length - 1" class="mx-1">x</span>
         </li>
         <li
-          v-if="!hidePreview"
+          v-if="isLatest"
           class="ml-2 rounded-full bg-blue px-3 py-1.5 text-fs-6-bold text-white"
         >
           最新文章
         </li>
       </ul>
       <NuxtLink :to="post.slug" class="group block">
-        <component :is="hidePreview ? 'h1' : 'h2'" class="mb-2 text-fs-3-bold">
+        <component
+          :is="hidePreview ? 'h1' : 'h2'"
+          class="text-fs-3-bold not-last:mb-2"
+        >
           {{ post.title }}
         </component>
         <p
